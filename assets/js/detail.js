@@ -42,11 +42,11 @@
 
 /* ---------------------------------------------------------------- 下载按钮 */
   // 顺序与原站一致：正版购买（有外链时才出现）→ 迅雷 → 夸克 → UC → 百度
-  var DL = [
-    { key: 'xunlei', name: '迅雷云盘', cls: 'xunlei' },
-    { key: 'quark', name: '夸克网盘', cls: 'quark' },
-    { key: 'uc', name: 'UC网盘', cls: 'uc' },
-    { key: 'baidu', name: '百度网盘', cls: 'baidu' }
+var DL = [
+    { key: 'xunlei', name: '迅雷云盘', cls: 'xunlei', icon: 'assets/img/pan-xunlei.svg' },
+    { key: 'quark', name: '夸克网盘', cls: 'quark', icon: 'assets/img/pan-quark.svg' },
+    { key: 'uc', name: 'UC网盘', cls: 'uc', icon: 'assets/img/pan-uc.svg' },
+    { key: 'baidu', name: '百度网盘', cls: 'baidu', icon: 'assets/img/pan-baidu.svg' }
   ];
 
   function downloadHTML(dl, link, code) {
@@ -60,7 +60,7 @@
       var url = (dl[d.key] || '').trim();
       return '<div class="dl-cell"><a class="dl-btn ' + d.cls + (url ? '' : ' is-pending') + '" data-key="' + d.key + '"' +
         (url ? ' href="' + esc(url) + '" target="_blank" rel="noopener"' : ' href="javascript:;" title="链接待补充"') + '>' +
-        '<img class="pan-ico" src="assets/img/pan-' + d.key + '.svg" alt="' + d.name + '" width="14" height="14">' + d.name +
+        '<img class="pan-ico" src="' + d.icon + '" alt="' + d.name + '" width="14" height="14">' + d.name +
         '</a>' + (d.key === 'baidu' && code ? '<span class="dl-badg">提取码：' + esc(code) + '</span>' : '') +
         '</div>';
     }).join('');
