@@ -161,7 +161,7 @@
       if (titleEl) titleEl.textContent = kw ? '搜索：' + kw : '全部资源';
       if (countEl) countEl.textContent = kw ? '共 ' + matched.length + ' 条结果' : '共 ' + matched.length + ' 条资源';
       if (emptyEl) emptyEl.hidden = matched.length !== 0;
-      document.title = (kw ? kw + ' - 搜索' : '搜索') + ' - 芝士游戏-CheeseGame';
+      document.title = (kw ? kw + ' - 搜索' : '搜索') + ' - 黑白熊资源站';
       highlight(matched, state.kw);
     } else {
       var tipEl = document.getElementById('emptyTip');

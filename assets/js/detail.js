@@ -141,7 +141,7 @@ if (info.version) cells.push(['version', '版本', info.version]);
   function render(list, idx) {
     var r = list[idx];
     var cat = (r.categories || [])[0] || '全部游戏';
-    document.title = r.title + ' - 芝士游戏-CheeseGame';
+    document.title = r.title + ' - 黑白熊资源站';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', (r.intro || r.title || '').slice(0, 120));
 
@@ -152,7 +152,7 @@ if (info.version) cells.push(['version', '版本', info.version]);
     var article =
       '<h1 class="detail-title">' + esc(r.title) + '</h1>' +
       '<div class="detail-meta">' +
-        '<span class="who"><img class="avatar" src="' + esc(av) + '" alt="">CheeseGame</span>' +
+        '<span class="who"><img class="avatar" src="' + esc(av) + '" alt="">黑白熊资源站</span>' +
         '<span><i class="fa fa-clock-o"></i> ' + fmtDate(r.date) + '</span>' +
         '<span><i class="fa fa-eye"></i> ' + esc(r.views || 0) + '</span>' +
         '<span><i class="fa fa-comment-o"></i> ' + esc(r.comments || 0) + '</span>' +
