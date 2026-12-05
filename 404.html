@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2F3135">
+<title>页面走丢了 - 芝士游戏-CheeseGame</title>
+<link rel="icon" href="assets/img/f84dc0a995.ico">
+<link rel="stylesheet" href="assets/vendor/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  .err-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+  .err-card {
+    width: 100%; max-width: 560px; padding: 40px 30px; text-align: center;
+    background: var(--main-bg-color); border-radius: var(--radius); box-shadow: 0 0 10px var(--main-shadow);
+  }
+  .err-code { font-size: 72px; font-weight: 700; color: var(--theme-color); line-height: 1; }
+  .err-card p { margin: 16px 0 24px; color: var(--muted-color); font-size: 15px; }
+  .err-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .err-actions a {
+    padding: 9px 22px; border-radius: 50px; font-size: 14px;
+    background: rgba(114, 114, 114, .12); color: var(--main-color);
+  }
+  .err-actions a.primary { background: var(--theme-color); color: #1b1c1e; font-weight: 700; }
+  .err-actions a:hover { filter: brightness(1.06); }
+</style>
+</head>
+<body class="nav-fixed">
+<div class="err-wrap">
+  <div class="err-card">
+    <div class="err-code">404</div>
+    <p>这个页面没有找到，可能资源还没收录，或者链接已经失效了。</p>
+    <div class="err-actions">
+      <a class="primary" href="index.html"><i class="fa fa-home"></i> 回到首页</a>
+      <a href="search.html"><i class="fa fa-search"></i> 去搜索资源</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
