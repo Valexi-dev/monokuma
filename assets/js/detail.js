@@ -49,38 +49,36 @@ var DL = [
     { key: 'baidu', name: '百度网盘', cls: 'baidu', icon: 'assets/img/pan-baidu.svg' }
   ];
 
+  // 只有真正的 http(s) 链接才算有效下载地址
+  function isRealLink(v) {
+    return /^https?:\/\/\S+/i.test(String(v == null ? '' : v).trim());
+  }
+
   function downloadHTML(dl, link, code) {
     dl = dl || {};
     var cells = '';
-    if (link) {
-      cells += '<div class="dl-cell"><a class="dl-btn buy" href="' + esc(link) + '" target="_blank" rel="noopener">' +
+    var buy = String(link == null ? '' : link).trim();
+    if (isRealLink(buy)) {
+      cells += '<div class="dl-cell"><a class="dl-btn buy" href="' + esc(buy) + '" target="_blank" rel="noopener">' +
         '<i class="fa fa-download"></i>正版购买</a></div>';
     }
-    cells += DL.map(function (d) {
-      var url = (dl[d.key] || '').trim();
-      return '<div class="dl-cell"><a class="dl-btn ' + d.cls + (url ? '' : ' is-pending') + '" data-key="' + d.key + '"' +
-        (url ? ' href="' + esc(url) + '" target="_blank" rel="noopener"' : ' href="javascript:;" title="链接待补充"') + '>' +
+    DL.forEach(function (d) {
+      var url = String(dl[d.key] == null ? '' : dl[d.key]).trim();
+      if (!isRealLink(url)) return;
+      cells += '<div class="dl-cell"><a class="dl-btn ' + d.cls + '" data-key="' + d.key + '" href="' + esc(url) + '" target="_blank" rel="noopener">' +
         '<img class="pan-ico" src="' + d.icon + '" alt="' + d.name + '" width="14" height="14">' + d.name +
         '</a>' + (d.key === 'baidu' && code ? '<span class="dl-badg">提取码：' + esc(code) + '</span>' : '') +
         '</div>';
-    }).join('');
+    });
+    var body = cells || '<div class="dl-empty"><i class="fa fa-link"></i>暂无可用下载链接</div>';
     return '<div class="download-box">' +
       '<div class="dl-label"><i class="fa fa-download"></i>资源下载</div>' +
-      '<div class="dl-flex">' + cells + '</div>' +
+      '<div class="dl-flex">' + body + '</div>' +
       '</div>' +
       '<div class="dl-note">' +
         '<p>· 资源为压缩包，请用 WinRAR / 7-Zip 解压；解压密码见群公告。</p>' +
         '<p>· 网盘链接失效或需要补链，站长可在 <code>assets/data/resources.json</code> 的 <code>downloads</code> 字段里补充（夸克 quark / 迅雷 xunlei / UC uc / 百度 baidu）。</p>' +
       '</div>';
-  }
-
-  function bindDownloads() {
-    [].slice.call(document.querySelectorAll('.dl-btn.is-pending')).forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        toast('该网盘的下载链接还没填，可在 resources.json 的 downloads 里补充');
-      });
-    });
   }
 
   /* ---------------------------------------------------------------- 渲染 */
@@ -168,7 +166,6 @@ if (info.version) cells.push(['version', '版本', info.version]);
     var card = document.getElementById('detailCard');
     card.innerHTML = article;
     card.classList.remove('is-loading');
-    bindDownloads();
     bindLightbox(r.screenshots || []);
     renderNav(list, idx);
   }

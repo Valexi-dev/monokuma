@@ -604,7 +604,7 @@ body.light-theme .detail-meta { border-bottom-color: rgba(0, 0, 0, .07); }
 .dl-label { position: absolute; top: 9px; left: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--theme-color); }
 .dl-label .fa { font-size: 14px; }
 .dl-flex { display: flex; flex-wrap: wrap; }
-.dl-cell { width: 50%; padding: 10px 10px 5px; display: flex; align-items: center; min-width: 0; }
+.dl-cell { flex: 1 1 50%; width: auto; padding: 10px 10px 5px; display: flex; align-items: center; min-width: 0; }
 .dl-btn {
   display: inline-flex; align-items: center; height: 30px; min-width: 130px; padding: 0 12px;
   border-radius: 4px; font-size: 14px; line-height: 1; color: #fff; white-space: nowrap;
@@ -618,9 +618,9 @@ body.light-theme .detail-meta { border-bottom-color: rgba(0, 0, 0, .07); }
 .dl-btn.quark { background: #1578f8; }
 .dl-btn.uc { background: #121517; }
 .dl-btn.baidu { background: #1578f8; }
-.dl-btn.is-pending { opacity: .8; }
-.dl-btn.is-pending:hover { opacity: .9; }
 .dl-badg { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 4px; font-size: 13px; color: var(--main-color); background: rgba(114, 114, 114, .18); white-space: nowrap; }
+.dl-empty { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: 13px; color: var(--muted-2-color); }
+.dl-empty .fa { color: var(--theme-color); }
 .dl-note { margin-top: 10px; font-size: 12px; line-height: 1.9; color: var(--muted-2-color); }
 .dl-note p { margin: 0; }
 .dl-note code, .empty-tip code { padding: 1px 5px; border-radius: 4px; font-size: 12px; background: rgba(114, 114, 114, .16); color: var(--theme-color); }
@@ -679,7 +679,7 @@ body.light-theme .empty-tip { border-color: rgba(0, 0, 0, .12); background: rgba
 @media (max-width: 640px) {
   .detail-card { padding: 14px; }
   .detail-title { font-size: 18px; }
-  .dl-cell { width: 100%; padding: 6px 8px; }
+  .dl-cell { flex: 1 1 100%; width: auto; padding: 6px 8px; }
   .shot-grid { grid-template-columns: 1fr; }
   .download-box { padding: 32px 8px 8px; }
   .detail-nav { flex-direction: column; }
