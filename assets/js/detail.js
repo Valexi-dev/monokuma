@@ -173,14 +173,19 @@ if (info.version) cells.push(['version', '版本', info.version]);
     renderNav(list, idx);
   }
 
+  function detailURL(id) {
+    try { return new URL('detail.html?id=' + encodeURIComponent(id), location.href).href; }
+    catch (e) { return 'detail.html?id=' + encodeURIComponent(id); }
+  }
+
   function renderNav(list, idx) {
     var prev = list[idx - 1];
     var next = list[idx + 1];
     var box = document.getElementById('detailNav');
     if (!box) return;
     box.innerHTML =
-      (prev ? '<a href="detail.html?id=' + encodeURIComponent(prev.id) + '">上一篇<b>' + esc(prev.title) + '</b></a>' : '<a class="disabled">上一篇<b>已经是第一篇了</b></a>') +
-      (next ? '<a href="detail.html?id=' + encodeURIComponent(next.id) + '">下一篇<b>' + esc(next.title) + '</b></a>' : '<a class="disabled">下一篇<b>已经是最后一篇了</b></a>');
+      (prev ? '<a href="' + detailURL(prev.id) + '">上一篇<b>' + esc(prev.title) + '</b></a>' : '<a class="disabled">上一篇<b>已经是第一篇了</b></a>') +
+      (next ? '<a href="' + detailURL(next.id) + '">下一篇<b>' + esc(next.title) + '</b></a>' : '<a class="disabled">下一篇<b>已经是最后一篇了</b></a>');
   }
 
   /* ---------------------------------------------------------------- 灯箱 */

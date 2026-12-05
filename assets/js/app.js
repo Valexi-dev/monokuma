@@ -356,11 +356,16 @@
     return m ? (+m[2]) + '月' + (+m[3]) + '日' : (v || '');
   }
 
+  function detailURL(id) {
+    try { return new URL('detail.html?id=' + encodeURIComponent(id), location.href).href; }
+    catch (e) { return 'detail.html?id=' + encodeURIComponent(id); }
+  }
+
   function cardHTML(r) {
     var cats = r.categories || [];
     var tags = r.tags || [];
     var link = (r.link || '').trim();
-    var detailHref = r.id ? 'detail.html?id=' + encodeURIComponent(r.id) : '';
+    var detailHref = r.id ? detailURL(r.id) : '';
     var href = link || detailHref || 'javascript:;';
     var linkAttr = link ? ' target="_blank" rel="noopener"' : '';
     var aCls = link ? 'card-ext' : (detailHref ? 'card-detail' : 'card-link');
