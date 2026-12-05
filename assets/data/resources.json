@@ -121,7 +121,7 @@
   },
   {
    "id": "A004",
-   "title": "Empty Box dlsite版1.0.1",
+   "title": "Empty Box dlsite版1.0.3",
    "cover": "assets/img/rh-emptybox-dl.webp",
    "categories": [
     "游戏"
@@ -138,7 +138,7 @@
    "pinned": false,
    "play": false,
    "link": "",
-   "intro": "dl 1.0.1版，没有最新剧情，但有肉剧情，只支持Win系统\n· 此为dl1.0.1，没有itch最新版的剧情\n· 但有dl版专属肉剧情\n请遵守相关法律法规及资源平台使用规则。",
+   "intro": "dl 1.0.3版，有肉剧情，只支持Win系统\n· 有dl版专属肉剧情\n请遵守相关法律法规及资源平台使用规则。",
    "screenshots": [],
    "downloads": {
     "quark": "",
@@ -149,7 +149,7 @@
    "info": {
     "platform": "Win",
     "language": "中文",
-    "version": "1.0.1"
+    "version": "1.0.3"
    },
    "badges": {
     "year": "2026"
