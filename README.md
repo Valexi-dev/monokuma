@@ -16,7 +16,7 @@ assets/css/main.css    全部样式
 assets/js/app.js       首页/搜索页：轮播、筛选、排序、搜索、分页、主题切换、卡片渲染
 assets/js/detail.js    详情页：按 id 渲染封面/下载/介绍/截图，截图灯箱
 assets/img/            游戏封面、截图、头像、logo、banner 等本地化图片
-assets/font/           站点自定义字体 CheeseGame.woff2
+站点字体              使用系统字体，无需下载自定义字体文件
 assets/vendor/         Font Awesome 图标库
 ```
 

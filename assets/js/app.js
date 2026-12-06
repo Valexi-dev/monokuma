@@ -20,9 +20,16 @@
   var slides = [].slice.call(document.querySelectorAll('#banner .slide'));
   var dots = [].slice.call(document.querySelectorAll('#banner .slider-dots i'));
   var curSlide = 0, slideTimer = null;
+  function loadSlideImage(i) {
+    var image = slides[i].querySelector('img[data-src]');
+    if (!image) return;
+    image.src = image.dataset.src;
+    image.removeAttribute('data-src');
+  }
   function goSlide(i) {
     if (!slides.length) return;
     curSlide = (i + slides.length) % slides.length;
+    loadSlideImage(curSlide);
     slides.forEach(function (s, k) { s.classList.toggle('active', k === curSlide); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === curSlide); });
   }
@@ -432,7 +439,7 @@
   }
 
   function loadResources() {
-    return fetch('assets/data/resources.json', { cache: 'no-cache' })
+    return fetch('assets/data/resources.json')
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();

@@ -219,7 +219,7 @@ if (info.version) cells.push(['version', '版本', info.version]);
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
 
-  fetch('assets/data/resources.json', { cache: 'no-cache' })
+  fetch('assets/data/resources.json')
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
